@@ -1,5 +1,5 @@
 import QtQuick 2.14
-import QtGraphicalEffects 1.14
+//import QtGraphicalEffects 1.14
 import ".."
 import "../Singleton"
 
@@ -8,7 +8,7 @@ Item
     id: element
 
     property Image imgSource
-
+/*
     // General
     BrightnessContrast {
         id: brightnessContrast
@@ -196,5 +196,5 @@ Item
         verticalOffset: SingletonEffects.zoomVertical
         transparentBorder: SingletonEffects.zoomTransparentBorder
         cached: true
-    }
+    }*/
 }

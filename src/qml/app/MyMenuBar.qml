@@ -1,6 +1,6 @@
 import QtQuick 2.14
 import QtQuick.Controls 2.14
-import QtQuick.Dialogs 1.2
+import QtQuick.Dialogs
 import "../Singleton"
 
 MenuBar {
@@ -87,7 +87,8 @@ MenuBar {
     FileDialog {
         id: fileDialog
         title: qsTr("Please choose an image")
-        folder: shortcuts.pictures
+        currentFolder: StandardPaths.standardLocations(StandardPaths.PicturesLocation)[0]
+       // folder: shortcuts.pictures
         nameFilters: [ "Image files (*.jpg *.png)" ]
 
         onAccepted: {
@@ -98,9 +99,10 @@ MenuBar {
     FileDialog {
         id: fileDialogSave
         title: qsTr("Save image")
-        folder: shortcuts.pictures
+     //   currentFolder: StandardPaths.standardLocations(StandardPaths.PicturesLocation)[0]
+       // folder: shortcuts.pictures
         nameFilters: [ "Image files (*.jpg *.png)" ]
-        selectExisting: false
+      //  selectExisting: false
 
         onAccepted: {
             saveImage(fileDialogSave.fileUrl.toString().replace(/^(file:\/{3})/,""))
